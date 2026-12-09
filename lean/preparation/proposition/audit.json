@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the minimal admitted size n = 3 the carrier consists of all six permutations of [1,2,3]. The definition also covers n = 0, outside this conjecture's scope.",
+      "clause": "permutation-domain",
+      "conclusion": "The finite list representation gives exactly the symmetric group on which Zhao takes the second-largest attained preimage count.",
+      "definitions": "List.range' 1 n lists the n labels from 1 to n, and List.Perm specifies exactly their reorderings. It thereby represents one-line permutations bijectively.",
+      "dependencies": "The carrier uses the canonical list range and list permutation relation supplied by Lean and Mathlib. No sorting-class restriction is imposed.",
+      "hypotheses": "A word that passes List.Perm has length n and uses each label exactly once. The target requires this for each output witness and for every output in the last implication.",
+      "nonvacuity": "The increasing list itself always satisfies the permutation predicate by reflexivity, so the carrier exists for every size in the source assertion.",
+      "quantifiers": "The source ranges over every size n at least three and every one-line output in S_n. The same permutation carrier supplies the inputs to the map.",
+      "scope_and_credit": "Zhao introduces S_n as the symmetric group in Section 1 and uses it for the output domain in the first sentence of Conjecture 5.2 on p. 20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No word of length less than three can satisfy the index bounds. A length-three word passes precisely when its three entries increase.",
+      "clause": "vincular-pattern",
+      "conclusion": "The predicate detects exactly the forbidden pattern with 23 underlined, as used in Conjecture 5.2 and identified by the caption of Figure 4.",
+      "definitions": "Section 2.1 defines containment by relative order and requires adjacency for the underlined terms. In this pattern the ranks increase, so the displayed strict inequalities are exactly the order-isomorphism condition.",
+      "dependencies": "The Fin indices and explicit bound on j + 1 guarantee valid lookups in the guarded comparison. The default of the indexing operation contributes no occurrence.",
+      "hypotheses": "The selected positions satisfy i < j and j + 1 < length. The first gap may be arbitrary. Converting the paper's positions to zero-based indices preserves the order and adjacency tests.",
+      "nonvacuity": "The word [2,6,3,4,1,5] contains an occurrence at zero-based positions 0, 2 and 3. This is the prospective stack in the late push attempt of Figure 4.",
+      "quantifiers": "The paper's occurrence is existential over three strictly increasing positions, with the final two consecutive. Lean quantifies i and j and fixes the third index to j + 1.",
+      "scope_and_credit": "The pattern convention is Zhao's Section 2.1 on pp. 3–4 and the last-two underlining is visible in Figure 4 on p. 2 and Conjecture 5.2 on p. 20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty stack permits the next push because a singleton avoids this length-three pattern. Empty input returns the remaining stack directly.",
+      "clause": "right-greedy-stack",
+      "conclusion": "The two recursions implement Zhao's right-greedy map, preserving each input entry once and emitting the remaining stack in top-to-bottom order when input ends.",
+      "definitions": "Cons places the next letter at the top. On a forbidden proposed stack the recursive call uses the same letter and the old stack with its top removed. The emitted prefix is concatenated before processing the rest.",
+      "dependencies": "The decision procedure uses bounded index enumeration. The push recursion decreases stack length on a retry, and the outer recursion decreases input length after each push.",
+      "hypotheses": "Processing starts with an empty stack. A pop leaves a suffix of the previously avoiding stack, hence preserves avoidance. A successful push has passed the whole-stack avoidance test.",
+      "nonvacuity": "Figure 4 pushes 6 onto [3,4,1,5]. Trying 2 then pops 6 and 3 in order because 2,3,4 is forbidden. It next pushes 2 and drains [2,4,1,5], yielding 632415 as in the frozen Lean computation.",
+      "quantifiers": "For each next input entry and each current stack state, the next transition is uniquely determined by avoidance of the whole proposed stack.",
+      "scope_and_credit": "Zhao describes right-greedy processing in Sections 1 and 5. The transition order and output orientation come from the worked example in Figure 4 on p. 2 and the map notation in Section 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3, forbidding the push from [2,3] on input 321 diverts that input to 213, leaving 123 with no preimages.",
+      "clause": "fibre-cardinality",
+      "conclusion": "This is the cardinality of the inverse image used in Conjecture 5.2, with zero assigned to an empty inverse image.",
+      "definitions": "The list-permutation enumerator generates all reorderings of the range 1 through n. The filter keeps matching stack outputs and Finset.card counts each retained input once.",
+      "dependencies": "List.mem_permutations' characterizes the enumeration, Boolean equality on natural-number lists tests actual equality, and conversion to a finite set prevents repeat counting.",
+      "hypotheses": "An input contributes precisely when its output equals the given one-line permutation. There is no assumption that the output has a preimage.",
+      "nonvacuity": "At n = 3, 123 maps to 321, giving a concrete nonempty fibre. The outputs 32415 and 43215 at n = 5 have finite fibres of sizes five and eight.",
+      "quantifiers": "The fibre is computed for every output of S_n by testing each input of S_n. Stack processing can be defined on general lists because the filtered enumeration supplies exactly the intended inputs.",
+      "scope_and_credit": "The inverse-image convention is Zhao's Section 4.1 and Section 5. The finite list enumerator is an implementation of that cardinality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 the exponent is zero and the requested value is one. Zero has no effect on the ranking of the positive candidate k.",
+      "clause": "second-largest-value",
+      "conclusion": "In the finite ordered set A, an attained k with exactly one larger attained value is the second-largest distinct value. Conversely the second-largest distinct value has exactly the largest value above it.",
+      "definitions": "Fix n and form the set A of distinct fibre sizes of outputs in S_n. The first existential gives k in A, and the remaining clauses say A intersect (k, infinity) is the singleton {m}.",
+      "dependencies": "The proposition depends on the finite fibre definition and elementary order on natural numbers. Neither a maximum formula from Conjecture 4.14 nor a maximum-output identification from Conjecture 4.19 is a premise.",
+      "hypotheses": "The single hypothesis on n is n ≥ 3. This makes the natural subtraction n - 3 agree with ordinary integer subtraction in Zhao's exponent.",
+      "nonvacuity": "The two witness clauses require k and m to occur at actual outputs, so the assertion can neither pass vacuously when no value exceeds k nor accept an unattained k.",
+      "quantifiers": "For every natural n with 3 ≤ n the proposition chooses an attained value k and a larger attained value m. All output permutations with size above k must have size m.",
+      "scope_and_credit": "Zhao proposed this rank assertion in the first sentence of Conjecture 5.2. The second sentence counts outputs at a specified size and is registered separately. TrureTuring supplied the finite refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d445dc44356135d751d66d59a6c662851ba911e7d472af2a3d954515abfba5e0",
+  "repository": "lean4human/L4H-20261209-061339-3B75-ZhaoSecondLargestVincularStackPreimageCount",
+  "reviewer_operation": "site-review-QG1V0Bvkt50cOQaJCYWL-iIQCemsy2_qnqAmJRR4YMk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "William Zhao's arXiv:2410.17057v1, p. 20, states in the first sentence of Conjecture 5.2 the exact second-largest preimage count for every n ≥ 3. The visible underline on 23 agrees with Section 2.1 on pp. 3–4 and Figure 4 on p. 2. The frozen Lean target represents the full permutation carrier, uses the whole-stack right-greedy test, counts exactly each fibre, and characterizes second-largest as membership in the finite set of attained sizes with precisely one larger value. The n ≥ 3 guard preserves the exponent and the entire source range. The second sentence separately counts outputs at the specified size and has its own registration, L4H-20261209-061929-3B7E-ZhaoVincularStackPreimageMultiplicity.",
+  "source_digest": "12cf01b96712349c94635786f0d37612ac394def48156fa3cc7c23559b02b990",
+  "target_id": "proposition"
+}
