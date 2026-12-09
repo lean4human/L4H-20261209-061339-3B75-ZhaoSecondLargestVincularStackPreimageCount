@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-061339-3B75-ZhaoSecondLargestVincularStackPreimageCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 3$, the second-largest distinct value of\n$$\nf_n(\\pi)=\\left|\\mathrm{SC}_{1\\underline{23}}^{-1}(\\pi)\\right|,\n\\qquad \\pi\\in\\mathfrak{S}_n,\n$$\nis $2^{n-3}$. Equivalently, $2^{n-3}$ is attained and there is exactly one distinct attained value strictly greater than it.",
+          "title": "Second-largest preimage count of the 1-23 stack-sorting map (Zhao’s Conjecture 5.2)",
+          "value": "The second-largest fibre size measures how many inputs can share an output once all outputs of maximum fibre size are excluded."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 3$，令\n$$\nf_n(\\pi)=\\left|\\mathrm{SC}_{1\\underline{23}}^{-1}(\\pi)\\right|,\n\\qquad \\pi\\in\\mathfrak{S}_n.\n$$\n则 $f_n$ 的所有不同取值中，第二大的值为 $2^{n-3}$。等价地，$2^{n-3}$ 能取到，且严格大于它的取值恰有一个。",
+          "title": "规避 1-23 的栈排序映射的次大原像数（Zhao 猜想 5.2）",
+          "value": "次大原像数刻画了排除所有原像数达到最大值的输出后，其余输出中最多能有多少输入映到同一个排列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "William Zhao"
+        ],
+        "locator": "Section 5, Conjecture 5.2, first sentence, printed page and PDF page 20 (arXiv:2410.17057v1).",
+        "path": "README.md",
+        "prior_credit": "William Zhao proposed the assertion in 2024. The TrureTuring project found a counterexample at n = 5 using outputs 32415 and 43215 with 5 and 8 preimages. The fixed proof of the negation of Conjecture 5.2 uses these two values to contradict its first clause.",
+        "revision": "78442da84e99f336af08fa90a3620aa56435361c",
+        "sha256": "12cf01b96712349c94635786f0d37612ac394def48156fa3cc7c23559b02b990"
+      },
+      "state": "preparing",
+      "target_digest": "ac24133cbc457399a41b92bf5227bc1a298037e49973041ddd8638c8a4494935"
+    }
+  }
 }
