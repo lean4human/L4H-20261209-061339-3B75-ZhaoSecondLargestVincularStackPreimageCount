@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathfrak{S}_n$ be the permutations of $\\{1,\\ldots,n\\}$ in one-line notation.",
+      "id": "permutation-domain",
+      "lean_fragment": "def zhaoIsPermutation (n : ℕ) (word : List ℕ) : Prop :=\n  word.Perm (List.range' 1 n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A word $a$ contains the vincular pattern $1\\underline{23}$ if some indices $i<j<j+1$ satisfy $a_i<a_j<a_{j+1}$. The entries playing $2$ and $3$ occupy consecutive positions.",
+      "id": "vincular-pattern",
+      "lean_fragment": "def zhaoContains1Dash23 (word : List ℕ) : Prop :=\n  ∃ i : Fin word.length, ∃ j : Fin word.length,\n    i.val < j.val ∧ j.val + 1 < word.length ∧\n      word[i.val]! < word[j.val]! ∧ word[j.val]! < word[j.val + 1]!",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The map $\\mathrm{SC}_{1\\underline{23}}$ reads the input from left to right, starting with an empty stack. Push the next entry when the resulting stack, read from top to bottom, avoids $1\\underline{23}$. Otherwise pop the stack top to the output and try the same entry again. After consuming the input, pop the remaining entries to the output.",
+      "id": "right-greedy-stack",
+      "lean_fragment": "def zhaoPush1Dash23 (x : ℕ) : List ℕ → List ℕ × List ℕ\n  | [] => ([], [x])\n  | top :: rest =>\n      if zhaoContains1Dash23 (x :: top :: rest) then\n        let result := zhaoPush1Dash23 x rest\n        (top :: result.1, result.2)\n      else\n        ([], x :: top :: rest)\n\n/-- Read the input left to right, then emit the remaining stack top first. -/\ndef zhaoProcess1Dash23 : List ℕ → List ℕ → List ℕ\n  | [], stack => stack\n  | x :: input, stack =>\n      let result := zhaoPush1Dash23 x stack\n      result.1 ++ zhaoProcess1Dash23 input result.2\n\ndef zhaoSC1Dash23 (input : List ℕ) : List ℕ :=\n  zhaoProcess1Dash23 input []",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The preimage count at $\\pi$ counts inputs from $\\mathfrak{S}_n$ that produce $\\pi$. An output with no preimages has count zero.",
+      "id": "fibre-cardinality",
+      "lean_fragment": "def zhaoFibre1Dash23 (n : ℕ) (output : List ℕ) : Finset (List ℕ) :=\n  (((List.range' 1 n).permutations').filter\n    (fun input => zhaoSC1Dash23 input == output)).toFinset\n\ndef zhaoPreimageCount1Dash23 (n : ℕ) (output : List ℕ) : ℕ :=\n  (zhaoFibre1Dash23 n output).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 3$, the second-largest distinct value of\n$$\nf_n(\\pi)=\\left|\\mathrm{SC}_{1\\underline{23}}^{-1}(\\pi)\\right|,\n\\qquad \\pi\\in\\mathfrak{S}_n,\n$$\nis $2^{n-3}$. Equivalently, $2^{n-3}$ is attained and there is exactly one distinct attained value strictly greater than it.",
+      "id": "second-largest-value",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    let k := 2 ^ (n - 3)\n    (∃ output, zhaoIsPermutation n output ∧ zhaoPreimageCount1Dash23 n output = k) ∧\n      ∃ m, k < m ∧\n        (∃ output, zhaoIsPermutation n output ∧ zhaoPreimageCount1Dash23 n output = m) ∧\n        ∀ output, zhaoIsPermutation n output →\n          k < zhaoPreimageCount1Dash23 n output → zhaoPreimageCount1Dash23 n output = m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-78442da84e99f336af08fa90a3620aa56435361c",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the attained second-largest size for the 1-23 stack at every length at least three, through a pair of attained sizes and a uniqueness condition on the larger size.",
+      "credit": "William Zhao formulated the assertion in arXiv:2410.17057v1, Section 5, Conjecture 5.2, first sentence. The TrureTuring project found the counterexample at length five.",
+      "motivation": "The largest fibre describes the most possible inputs sharing one output. The second-largest distinct size describes the next level of this ambiguity.",
+      "statement": "For every integer $n\\ge 3$, the second-largest distinct value of\n$$\nf_n(\\pi)=\\left|\\mathrm{SC}_{1\\underline{23}}^{-1}(\\pi)\\right|,\n\\qquad \\pi\\in\\mathfrak{S}_n,\n$$\nis $2^{n-3}$. Equivalently, $2^{n-3}$ is attained and there is exactly one distinct attained value strictly greater than it.",
+      "title": "Second-largest preimage count of the 1-23 stack-sorting map (Zhao’s Conjecture 5.2)"
+    },
+    "zh": {
+      "contribution": "目标以两个可取值和较大值的唯一性，形式化表述长度至少为三时规避 1-23 的栈排序映射的次大原像数。",
+      "credit": "William Zhao 在 arXiv:2410.17057v1 第 5 节的猜想 5.2 第一句提出该断言。TrureTuring 项目找到了长度为五的反例。",
+      "motivation": "按原像数对不同输出分级。次大原像数刻画排除达到最大值的输出后，剩余输出所能容纳的最多输入数。",
+      "statement": "对每个整数 $n\\ge 3$，令\n$$\nf_n(\\pi)=\\left|\\mathrm{SC}_{1\\underline{23}}^{-1}(\\pi)\\right|,\n\\qquad \\pi\\in\\mathfrak{S}_n.\n$$\n则 $f_n$ 的所有不同取值中，第二大的值为 $2^{n-3}$。等价地，$2^{n-3}$ 能取到，且严格大于它的取值恰有一个。",
+      "title": "规避 1-23 的栈排序映射的次大原像数（Zhao 猜想 5.2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-061339-3B75-ZhaoSecondLargestVincularStackPreimageCount",
+  "review_scope": {
+    "boundary_cases": "At n = 3, the exponent is zero and the asserted count is one. Words shorter than three cannot contain the forbidden pattern, and an empty inverse image has count zero.",
+    "correspondence": {
+      "conclusion": "At each admitted size, the proposed value k is attained and exactly one distinct attained size m exceeds it. This is exactly second-largest in the set of fibre sizes.",
+      "correspondence": "The list predicate translates the underlined ranks into two increasing comparisons with j and j+1 adjacent. The recursive stack and the filtered finite set implement the map and its inverse-image count. The rank condition then follows from the ordering of attained counts.",
+      "definitions": "Section 2.1 and Figure 4 fix the adjacent last two ranks, the whole proposed stack test and the right-greedy convention. The Lean domain enumerates exactly the one-line permutations.",
+      "hypotheses": "The only size restriction is n ≥ 3. All input and output permutations are on the labels 1 through n. The map processes from an empty stack and preserves that carrier.",
+      "reviewer": "site-review-QG1V0Bvkt50cOQaJCYWL-iIQCemsy2_qnqAmJRR4YMk",
+      "scope": "The registered claim is the first sentence. The separate equation for how many outputs have exactly 2^(n−3) preimages, the maximum formula and the unique maximizer conjecture are separate assertions.",
+      "source_statement": "In Section 5, p. 20, the first sentence of Conjecture 5.2 says that the second-largest preimage count of any output in S_n under the stack avoiding the pattern with 23 underlined is 2^(n−3), for n ≥ 3."
+    },
+    "dependencies": "The target imports Mathlib list permutation and finite-set cardinality support. Its source correspondence is checked against the arXiv v1 text and Figure 4, independently of the later refutation.",
+    "domains": "The size is a natural number at least three and each one-line permutation uses every label 1 through n exactly once. The ranking is over attained natural-number counts.",
+    "nonvacuity": "The rank clause includes witnesses for both the claimed size and a strictly larger size. The final universal clause rules out a second larger size at a different output.",
+    "preparer": "site-publication-78442da84e99f336af08fa90a3620aa56435361c",
+    "reviewer": "site-review-QG1V0Bvkt50cOQaJCYWL-iIQCemsy2_qnqAmJRR4YMk",
+    "source_sha256": "12cf01b96712349c94635786f0d37612ac394def48156fa3cc7c23559b02b990",
+    "target_digest": "ac24133cbc457399a41b92bf5227bc1a298037e49973041ddd8638c8a4494935"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "William Zhao"
+    ],
+    "locator": "Section 5, Conjecture 5.2, first sentence, printed page and PDF page 20 (arXiv:2410.17057v1).",
+    "path": "README.md",
+    "prior_credit": "William Zhao proposed the assertion in 2024. The TrureTuring project found a counterexample at n = 5 using outputs 32415 and 43215 with 5 and 8 preimages. The fixed proof of the negation of Conjecture 5.2 uses these two values to contradict its first clause.",
+    "revision": "78442da84e99f336af08fa90a3620aa56435361c",
+    "sha256": "12cf01b96712349c94635786f0d37612ac394def48156fa3cc7c23559b02b990"
+  },
+  "source_digest": "12cf01b96712349c94635786f0d37612ac394def48156fa3cc7c23559b02b990",
+  "sources": {
+    "README.md": {
+      "sha256": "12cf01b96712349c94635786f0d37612ac394def48156fa3cc7c23559b02b990"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Permutation\nimport Mathlib.Data.Finset.Card\n\n/-- A copy of the pattern 1-23 in a word read from top to bottom.\nOnly the positions playing 2 and 3 must be adjacent. -/\ndef zhaoContains1Dash23 (word : List ℕ) : Prop :=\n  ∃ i : Fin word.length, ∃ j : Fin word.length,\n    i.val < j.val ∧ j.val + 1 < word.length ∧\n      word[i.val]! < word[j.val]! ∧ word[j.val]! < word[j.val + 1]!\n\ninstance (word : List ℕ) : Decidable (zhaoContains1Dash23 word) := by\n  unfold zhaoContains1Dash23\n  infer_instance\n\n/-- Try to push the next input. If the resulting stack contains 1-23, emit\nthe top entry and try the same input again. Return the emitted word and the\nnew stack, with the top first. -/\ndef zhaoPush1Dash23 (x : ℕ) : List ℕ → List ℕ × List ℕ\n  | [] => ([], [x])\n  | top :: rest =>\n      if zhaoContains1Dash23 (x :: top :: rest) then\n        let result := zhaoPush1Dash23 x rest\n        (top :: result.1, result.2)\n      else\n        ([], x :: top :: rest)\n\n/-- Read the input left to right, then emit the remaining stack top first. -/\ndef zhaoProcess1Dash23 : List ℕ → List ℕ → List ℕ\n  | [], stack => stack\n  | x :: input, stack =>\n      let result := zhaoPush1Dash23 x stack\n      result.1 ++ zhaoProcess1Dash23 input result.2\n\ndef zhaoSC1Dash23 (input : List ℕ) : List ℕ :=\n  zhaoProcess1Dash23 input []\n\n/-- One-line permutations in the paper's symmetric group S_n. -/\ndef zhaoIsPermutation (n : ℕ) (word : List ℕ) : Prop :=\n  word.Perm (List.range' 1 n)\n\n/-- The fibre over an output, as a finite set of input permutations. -/\ndef zhaoFibre1Dash23 (n : ℕ) (output : List ℕ) : Finset (List ℕ) :=\n  (((List.range' 1 n).permutations').filter\n    (fun input => zhaoSC1Dash23 input == output)).toFinset\n\ndef zhaoPreimageCount1Dash23 (n : ℕ) (output : List ℕ) : ℕ :=\n  (zhaoFibre1Dash23 n output).card\n\n/-- William Zhao, arXiv:2410.17057v1, Conjecture 5.2, first sentence.\nThe stated count is attained and there is exactly one distinct larger\nattained count. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    let k := 2 ^ (n - 3)\n    (∃ output, zhaoIsPermutation n output ∧ zhaoPreimageCount1Dash23 n output = k) ∧\n      ∃ m, k < m ∧\n        (∃ output, zhaoIsPermutation n output ∧ zhaoPreimageCount1Dash23 n output = m) ∧\n        ∀ output, zhaoIsPermutation n output →\n          k < zhaoPreimageCount1Dash23 n output → zhaoPreimageCount1Dash23 n output = m\n",
+    "state": "preparing",
+    "target_digest": "ac24133cbc457399a41b92bf5227bc1a298037e49973041ddd8638c8a4494935"
+  },
+  "target_id": "proposition"
+}
