@@ -24,6 +24,30 @@
           "value": "次大原像数刻画了排除所有原像数达到最大值的输出后，其余输出中最多能有多少输入映到同一个排列。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 3, the exponent is zero and the asserted count is one. Words shorter than three cannot contain the forbidden pattern, and an empty inverse image has count zero.",
+        "correspondence": {
+          "conclusion": "At each admitted size, the proposed value k is attained and exactly one distinct attained size m exceeds it. This is exactly second-largest in the set of fibre sizes.",
+          "correspondence": "The list predicate translates the underlined ranks into two increasing comparisons with j and j+1 adjacent. The recursive stack and the filtered finite set implement the map and its inverse-image count. The rank condition then follows from the ordering of attained counts.",
+          "definitions": "Section 2.1 and Figure 4 fix the adjacent last two ranks, the whole proposed stack test and the right-greedy convention. The Lean domain enumerates exactly the one-line permutations.",
+          "hypotheses": "The only size restriction is n ≥ 3. All input and output permutations are on the labels 1 through n. The map processes from an empty stack and preserves that carrier.",
+          "reviewer": "site-review-QG1V0Bvkt50cOQaJCYWL-iIQCemsy2_qnqAmJRR4YMk",
+          "scope": "The registered claim is the first sentence. The separate equation for how many outputs have exactly 2^(n−3) preimages, the maximum formula and the unique maximizer conjecture are separate assertions.",
+          "source_statement": "In Section 5, p. 20, the first sentence of Conjecture 5.2 says that the second-largest preimage count of any output in S_n under the stack avoiding the pattern with 23 underlined is 2^(n−3), for n ≥ 3."
+        },
+        "dependencies": "The target imports Mathlib list permutation and finite-set cardinality support. Its source correspondence is checked against the arXiv v1 text and Figure 4, independently of the later refutation.",
+        "domains": "The size is a natural number at least three and each one-line permutation uses every label 1 through n exactly once. The ranking is over attained natural-number counts.",
+        "evidence": {
+          "audit_sha256": "100494a699902f4b291d7d594e946e3b790dd2510e7a5dc5935032f1f6673395",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d445dc44356135d751d66d59a6c662851ba911e7d472af2a3d954515abfba5e0"
+        },
+        "nonvacuity": "The rank clause includes witnesses for both the claimed size and a strictly larger size. The final universal clause rules out a second larger size at a different output.",
+        "preparer": "site-publication-78442da84e99f336af08fa90a3620aa56435361c",
+        "reviewer": "site-review-QG1V0Bvkt50cOQaJCYWL-iIQCemsy2_qnqAmJRR4YMk",
+        "source_sha256": "12cf01b96712349c94635786f0d37612ac394def48156fa3cc7c23559b02b990",
+        "target_digest": "ac24133cbc457399a41b92bf5227bc1a298037e49973041ddd8638c8a4494935"
+      },
       "source": {
         "authors": [
           "William Zhao"
@@ -34,7 +58,7 @@
         "revision": "78442da84e99f336af08fa90a3620aa56435361c",
         "sha256": "12cf01b96712349c94635786f0d37612ac394def48156fa3cc7c23559b02b990"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ac24133cbc457399a41b92bf5227bc1a298037e49973041ddd8638c8a4494935"
     }
   }
